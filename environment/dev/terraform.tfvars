@@ -61,7 +61,7 @@ vms = {
     subnet_name                 = "snet-nextops-dev"
     network_security_group_name = "nsg-nextops-dev"
     public_ip_name              = "backend_pip"
-    admin_password                    = "Aqsair@9150"
+    admin_password                    = "A======"
     size                        = "Standard_D2als_v6"
     admin_username              = "azureadmin"
   }
