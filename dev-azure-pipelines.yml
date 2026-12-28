@@ -1,0 +1,77 @@
+pool: Nextops_Agent
+
+trigger:
+ branches:
+  include:
+    - main
+    - feature/*
+
+pr:
+ - main
+stages:
+- stage: PrashantBhaiGaya
+  displayName: Nov24th Aniversary
+  jobs:
+  - job: AniversaryInit
+    displayName: Aniversary Init
+    steps:
+    - task: TerraformTask@5
+      inputs:
+        provider: 'azurerm'
+        command: 'init'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/environment/dev'
+        backendServiceArm: 'prashant-dev-sc'
+        backendAzureRmStorageAccountName: 'aq01sa'
+        backendAzureRmContainerName: 'aqlog'
+        backendAzureRmKey: 'dev_terraform.tfstate'
+
+    - task: TerraformTask@5
+      inputs:
+        provider: 'azurerm'
+        command: 'validate'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/environment/dev'
+- stage: AniversaryPlan
+  displayName: Anivesray Plan
+  jobs:
+  - job: AniversaryPlan
+    displayName: Anivesray Plan
+    steps:
+    - task: TerraformTask@5
+      inputs:
+        provider: 'azurerm'
+        command: 'init'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/environment/dev'
+        backendServiceArm: 'prashant-dev-sc'
+        backendAzureRmStorageAccountName: 'aq01sa'
+        backendAzureRmContainerName: 'aqlog'
+        backendAzureRmKey: 'dev_terraform.tfstate'
+
+    - task: TerraformTask@5
+      inputs:
+        provider: 'azurerm'
+        command: 'plan'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/environment/dev'
+        environmentServiceNameAzureRM: 'prashant-dev-sc'
+
+- stage: AniversaryFinal
+  displayName: Anivesary Apply
+  jobs:
+  - job: AniversaryFinal
+    displayName: Anivesary Appl
+    steps:
+    - task: TerraformTask@5
+      inputs:
+        provider: 'azurerm'
+        command: 'init'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/environment/dev'
+        backendServiceArm: 'prashant-dev-sc'
+        backendAzureRmStorageAccountName: 'aq01sa'
+        backendAzureRmContainerName: 'aqlog'
+        backendAzureRmKey: 'dev_terraform.tfstate'
+
+    - task: TerraformTask@5
+      inputs:
+        provider: 'azurerm'
+        command: 'apply'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/environment/dev'
+        environmentServiceNameAzureRM: 'prashant-dev-sc'
